@@ -2,6 +2,7 @@
 import argparse
 import json
 import shutil
+import ssl
 import re
 import string
 import time
@@ -16,6 +17,17 @@ import xml.etree.ElementTree as ET
 
 SITE = 'https://nobot-kang.github.io/'
 USER_AGENT = f'PapaPenguin-LinkChecker/1.0 (+{SITE})'
+
+
+def refused_automation(error):
+    """True when the server answered but would not talk to this client; browsers may still open it."""
+    reason = getattr(error, 'reason', error)
+    if isinstance(reason, ssl.SSLCertVerificationError):
+        # 20, 21: the server omits an intermediate certificate, which browsers fetch themselves.
+        # Expired or wrong-host certificates stop browsers too, so they stay failures.
+        return reason.verify_code in {20, 21}
+    # RemoteDisconnected is a ConnectionResetError. DNS, refused and timed-out connections stay failures.
+    return isinstance(reason, (ssl.SSLError, ConnectionResetError))
 
 
 def probe_external(url):
@@ -35,6 +47,8 @@ def probe_external(url):
             error.close()
             if status in {401, 403}:
                 return 'WARN', f'HTTP {status}: access restricted; verify in a browser'
+            if 300 <= status < 400:
+                return 'WARN', f'HTTP {status}: redirect not completed; verify in a browser'
             if status != 429 and not 500 <= status < 600:
                 return 'ERROR', f'HTTP {status}'
             detail = f'HTTP {status} after 3 attempts'
@@ -43,6 +57,8 @@ def probe_external(url):
                 return level, detail
         except (URLError, OSError, HTTPException) as error:
             detail = f'{error} after 3 attempts'
+            if attempt == 2 and refused_automation(error):
+                return 'WARN', f'{detail}: connection not accepted; verify in a browser'
         except ValueError as error:
             # One malformed address must not stop the remaining links.
             return 'ERROR', f'invalid address: {error}'
