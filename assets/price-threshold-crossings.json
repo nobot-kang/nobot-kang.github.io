@@ -13452,7 +13452,7 @@
         "below",
         "above",
         "above",
-        "near"
+        "above"
       ],
       "first_possible": "2021Q3",
       "first_confirmed": "2021Q3",
@@ -13532,14 +13532,14 @@
         "below",
         "below",
         "below",
-        "near",
+        "above",
         "below",
         "below"
       ],
       "first_possible": "2026Q1",
-      "first_confirmed": null,
-      "below_after_confirmed_possible": null,
-      "below_after_confirmed_confirmed": null,
+      "first_confirmed": "2026Q1",
+      "below_after_confirmed_possible": "2026Q2",
+      "below_after_confirmed_confirmed": "2026Q2",
       "first_two_confirmed_start": null,
       "first_two_confirmed_end": null,
       "first_confirmed_recross": null,
@@ -35017,15 +35017,15 @@
         "below",
         "below",
         "below",
-        "above",
+        "near",
         "above"
       ],
       "first_possible": "2026Q2",
-      "first_confirmed": "2026Q2",
+      "first_confirmed": "2026Q3",
       "below_after_confirmed_possible": null,
       "below_after_confirmed_confirmed": null,
-      "first_two_confirmed_start": "2026Q2",
-      "first_two_confirmed_end": "2026Q3",
+      "first_two_confirmed_start": null,
+      "first_two_confirmed_end": null,
       "first_confirmed_recross": null,
       "unavailable_before_first_possible": false
     },
@@ -41085,7 +41085,7 @@
         {
           "setting": "largest_removed",
           "quarter": "2020Q3",
-          "status": "near"
+          "status": "above"
         },
         {
           "setting": "common_contracts",
@@ -41832,48 +41832,48 @@
     {
       "region": "41465",
       "threshold_eok": 10,
-      "first_confirmed": "2026Q2",
-      "previous": "2026Q1",
+      "first_confirmed": "2026Q3",
+      "previous": "2026Q2",
       "settings": [
         {
           "setting": "all",
-          "quarter": "2026Q1",
-          "status": "below"
-        },
-        {
-          "setting": "all",
-          "quarter": "2026Q2",
-          "status": "above"
-        },
-        {
-          "setting": "largest_removed",
-          "quarter": "2026Q1",
-          "status": "below"
-        },
-        {
-          "setting": "largest_removed",
-          "quarter": "2026Q2",
-          "status": "above"
-        },
-        {
-          "setting": "common_contracts",
-          "quarter": "2026Q1",
-          "status": "below"
-        },
-        {
-          "setting": "common_contracts",
           "quarter": "2026Q2",
           "status": "near"
         },
         {
-          "setting": "common_keys_equal_weight",
-          "quarter": "2026Q1",
-          "status": "below"
+          "setting": "all",
+          "quarter": "2026Q3",
+          "status": "above"
+        },
+        {
+          "setting": "largest_removed",
+          "quarter": "2026Q2",
+          "status": "above"
+        },
+        {
+          "setting": "largest_removed",
+          "quarter": "2026Q3",
+          "status": "above"
+        },
+        {
+          "setting": "common_contracts",
+          "quarter": "2026Q2",
+          "status": "above"
+        },
+        {
+          "setting": "common_contracts",
+          "quarter": "2026Q3",
+          "status": "above"
         },
         {
           "setting": "common_keys_equal_weight",
           "quarter": "2026Q2",
           "status": "below"
+        },
+        {
+          "setting": "common_keys_equal_weight",
+          "quarter": "2026Q3",
+          "status": "above"
         }
       ]
     }
