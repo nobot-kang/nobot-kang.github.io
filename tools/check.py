@@ -3,11 +3,13 @@ import argparse
 import json
 import shutil
 import re
+import string
 import time
 from datetime import datetime
 from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
@@ -18,9 +20,11 @@ USER_AGENT = f'PapaPenguin-LinkChecker/1.0 (+{SITE})'
 
 def probe_external(url):
     """Separate inaccessible automation probes from broken links; bound retries."""
+    # Browsers percent-encode Korean paths; urllib requires it done. Existing escapes stay.
+    address = quote(url, safe=string.punctuation)
     for attempt in range(3):
         try:
-            request = Request(url, headers={'User-Agent': USER_AGENT})
+            request = Request(address, headers={'User-Agent': USER_AGENT})
             with urlopen(request, timeout=30) as response:
                 status = response.status
             if 200 <= status < 300:
@@ -37,8 +41,11 @@ def probe_external(url):
             if attempt == 2:
                 level = 'WARN' if status == 429 else 'ERROR'
                 return level, detail
-        except (URLError, OSError) as error:
+        except (URLError, OSError, HTTPException) as error:
             detail = f'{error} after 3 attempts'
+        except ValueError as error:
+            # One malformed address must not stop the remaining links.
+            return 'ERROR', f'invalid address: {error}'
         if attempt < 2:
             time.sleep(attempt + 1)
     return 'ERROR', detail
